@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acceso a Telegram</title>
+
+<!-- ================= TIKTOK PIXEL (troque SEU_PIXEL_ID) ================= -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]||[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('SEU_PIXEL_ID');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- ====================================================================== -->
+
+<style>
+  :root {
+    --tg-light: #2AABEE;
+    --tg-dark: #229ED9;
+    --white: #ffffff;
+    --ink: #1b6f99;
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: linear-gradient(160deg, var(--tg-light) 0%, var(--tg-dark) 100%);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  main { width: 100%; max-width: 420px; }
+  .logo { width: 140px; height: 140px; margin: 0 auto 28px; display: block; }
+  h1 {
+    font-size: clamp(1.9rem, 7vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 36px;
+    letter-spacing: -0.01em;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 18px 24px;
+    background: var(--white);
+    color: var(--ink);
+    font-size: 1.15rem;
+    font-weight: 700;
+    border: 0;
+    border-radius: 14px;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, .18);
+    transition: transform .15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: translateY(0); }
+  .btn:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+  <main>
+    <svg class="logo" viewBox="0 0 24 24" role="img" aria-label="Telegram" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#ffffff" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+    </svg>
+
+    <h1>Acceso a Telegram</h1>
+
+    <a id="cta" class="btn" href="#">Tengo Telegram</a>
+  </main>
+
+<script>
+  // ===== CONFIGURAÇÃO: cole aqui o link do seu bot/grupo (Sharkbot) =====
+  var TELEGRAM_LINK = 'https://t.me/SEU_BOT_AQUI';
+  // =====================================================================
+
+  // Captura o ttclid (ID de clique do TikTok Ads) e repassa no link,
+  // para o clique poder ser atribuído à venda depois.
+  function buildLink() {
+    var url = TELEGRAM_LINK;
+    try {
+      var ttclid = new URLSearchParams(location.search).get('ttclid');
+      var u = new URL(TELEGRAM_LINK);
+      if (ttclid && /^[A-Za-z0-9_-]+$/.test(ttclid) && !u.searchParams.has('start')) {
+        u.searchParams.set('start', ('tt_' + ttclid).slice(0, 64));
+        url = u.toString();
+      }
+    } catch (e) {}
+    return url;
+  }
+
+  var cta = document.getElementById('cta');
+  cta.href = buildLink();
+
+  cta.addEventListener('click', function (e) {
+    e.preventDefault();
+    var dest = cta.href;
+    try {
+      ttq.track('ClickButton');
+      ttq.track('Contact');
+    } catch (err) {}
+    // pequeno atraso para garantir o envio do evento antes de sair da página
+    setTimeout(function () { window.location.href = dest; }, 350);
+  });
+</script>
+</body>
+</html>
